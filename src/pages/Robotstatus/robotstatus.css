@@ -1,0 +1,292 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 33.33%;
+  height: 100vh;
+  background-color: white;
+  border-left: 4px solid black;
+  padding: 30px 20px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.container h1 {
+  color: black;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 16px;
+  margin-top: 15px;
+  margin-bottom: 30px;
+  text-shadow: none;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .container {
+    width: 100%;
+    height: auto;
+    min-height: auto;
+    border-left: none;
+    border-top: 4px solid black;
+    padding: 25px 15px;
+  }
+  
+  .container h1 {
+    font-size: 14px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+  }
+  
+  .status-list {
+    padding: 25px 20px;
+    margin-bottom: 20px;
+  }
+  
+  .robot-info {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .robot-display-image {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .robot-details h2 {
+    font-size: 16px;
+    margin-bottom: 15px;
+  }
+  
+  .energy-bar-container {
+    height: 35px;
+    margin-bottom: 15px;
+  }
+  
+  .energy-text {
+    font-size: 24px;
+  }
+  
+  .interaction-buttons {
+    gap: 12px;
+    margin-top: 20px;
+  }
+  
+  .action-button {
+    padding: 14px 18px;
+    font-size: 11px;
+  }
+  
+  .button {
+    padding: 14px 18px;
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 20px 10px;
+  }
+  
+  .container h1 {
+    font-size: 12px;
+    margin-bottom: 15px;
+  }
+  
+  .status-list {
+    padding: 20px 15px;
+    margin-bottom: 15px;
+  }
+  
+  .robot-display-image {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .robot-details h2 {
+    font-size: 14px;
+    margin-bottom: 12px;
+  }
+  
+  .energy-bar-container {
+    height: 30px;
+    margin-bottom: 12px;
+  }
+  
+  .energy-text {
+    font-size: 20px;
+  }
+  
+  .action-button {
+    padding: 12px 15px;
+    font-size: 10px;
+  }
+  
+  .button {
+    padding: 12px 15px;
+    font-size: 10px;
+  }
+  
+  .no-robot {
+    font-size: 14px;
+    padding: 15px;
+  }
+}
+
+.status-list {
+  font-size: 18px;
+  margin-bottom: 30px;
+  background: white;
+  padding: 40px 30px;
+  border: 3px solid black;
+  width: 100%;
+  max-width: 100%;
+  min-width: auto;
+  box-sizing: border-box;
+}
+
+.robot-info {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.robot-display-image {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+  margin: 0;
+  filter: none;
+}
+
+.robot-details {
+  flex: 1;
+  text-align: center;
+}
+
+.robot-details h2 {
+  color: black;
+  font-size: 20px;
+  font-family: 'Press Start 2P', cursive;
+  margin-bottom: 20px;
+  margin-top: 0;
+  letter-spacing: 1px;
+}
+
+.energy-bar-container {
+  width: 100%;
+  height: 40px;
+  background-color: #E0E0E0;
+  border: 2px solid black;
+  border-radius: 0;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.energy-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #00AA00, #008800);
+  transition: width 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 12px;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.energy-text {
+  font-size: 28px;
+  font-weight: bold;
+  color: black;
+  margin: 0;
+  font-family: 'Orbitron', sans-serif;
+}
+
+.no-robot {
+  color: black;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 20px;
+  border: 2px solid black;
+  background: #F0F0F0;
+}
+
+.interaction-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 25px;
+  width: 100%;
+}
+
+.action-button {
+  border: 3px solid black;
+  color: black;
+  padding: 15px 20px;
+  font-size: 12px;
+  font-family: 'Press Start 2P', cursive;
+  cursor: pointer;
+  border-radius: 0;
+  transition: all 0.2s ease;
+  flex: 1;
+  font-weight: bold;
+  letter-spacing: 1px;
+  width: 100%;
+}
+
+.action-button.recharge {
+  background-color: #90EE90;
+}
+
+.action-button.recharge:hover {
+  background-color: black;
+  color: #90EE90;
+}
+
+.action-button.drain {
+  background-color: #87CEEB;
+}
+
+.action-button.drain:hover {
+  background-color: black;
+  color: #87CEEB;
+}
+
+.navigation-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: nowrap;
+  width: 100%;
+}
+
+.button {
+  background-color: white;
+  border: 3px solid black;
+  color: black;
+  padding: 15px 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 12px;
+  font-family: 'Press Start 2P', cursive;
+  cursor: pointer;
+  border-radius: 0;
+  transition: all 0.2s ease;
+  font-weight: bold;
+  min-width: auto;
+  letter-spacing: 1px;
+  width: 100%;
+}
+
+.button:hover {
+  background-color: black;
+  color: white;
+  transform: scale(1.02);
+}
