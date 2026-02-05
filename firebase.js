@@ -17,7 +17,16 @@ const firebaseConfig = {
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+
+// Only init Analytics in browser (avoids errors on Netlify/build and with ad blockers)
+let analytics = null;
+if (typeof window !== 'undefined') {
+  try {
+    analytics = getAnalytics(app);
+  } catch (_) {
+    // ignore (e.g. ad blockers, invalid measurementId)
+  }
+}
 
 // Initialize Firestore
 export const db = getFirestore(app);

@@ -27,10 +27,14 @@ export function RobotProvider({ children }) {
 
   // Load from Firestore on mount and set up real-time listener
   useEffect(() => {
+    // Fallback: show app after 3s even if Firestore never responds (e.g. network/permission)
+    const fallback = setTimeout(() => setLoading(false), 3000);
+
     // Set up real-time listener for Firestore data
     const unsubscribe = onSnapshot(
       robotDataRef,
       (snapshot) => {
+        clearTimeout(fallback);
         if (snapshot.exists()) {
           const data = snapshot.data();
           isUpdatingFromFirestore.current = true;
@@ -66,12 +70,16 @@ export function RobotProvider({ children }) {
       },
       (error) => {
         console.error('Error loading Firestore data:', error);
+        clearTimeout(fallback);
         setLoading(false);
       }
     );
 
     // Cleanup listener on unmount
-    return () => unsubscribe();
+    return () => {
+      clearTimeout(fallback);
+      unsubscribe();
+    };
   }, []);
 
   // Save to Firestore whenever robot changes (but not when updating from Firestore)
